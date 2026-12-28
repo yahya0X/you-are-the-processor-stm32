@@ -2,13 +2,13 @@
 
 A game to learn low-level programming on the STM32, for beginners. You are the processor. At first you do every small job yourself: switch on a lamp, look at a button, send each letter. Then other parts of the chip take these jobs away from you, one by one, and you see why each part exists.
 
-It is one HTML file. It works offline, with nothing to install.
+There are two HTML files: the game, and a second page only about interrupts. They work offline, with nothing to install.
 
 ![Interrupt lesson: the button is pressed, and the signal goes through EXTI and the NVIC to the processor](screenshots/run.png)
 
 ## Play
 
-Download `index.html` and open it in your browser. It is best on a computer.
+Download `index.html` (the game) or `interrupt-chain.html` (the interrupts, link by link) and open it in your browser. It is best on a computer.
 
 ## How a lesson works
 
@@ -28,6 +28,18 @@ Every exercise has a hint and a solution.
 **Interrupts on a timeline:** who runs, who waits, and how many cycles it takes.
 
 ![Exercise 5: PUSH, ISR, POP and tail chaining on a timeline in cycles](screenshots/timeline.png)
+
+## The Interrupt Chain
+
+`interrupt-chain.html` is for you if you know the words (flag, pending, NVIC, handler, callback) but not how they link together. An interrupt is one chain of 14 numbered links, from the finger to the LED. The board and the code use the same numbers.
+
+![The board with the 14 links, the code beside it, and the timeline: HAL clears the flag](screenshots/interrupt-chain.png)
+
+- **Follow one press**, step by step: the signal, the bits, and the line of code that made each link.
+- **Cut a line of code** and see where the chain breaks.
+- **Change things:** press again, change the priorities, block the interrupts, share one line between two buttons.
+- **The same chain, other names:** UART, DMA, SysTick, PendSV and SVC.
+- **Find the fault** from the values of the registers, then rebuild the code from memory.
 
 ## Chapters
 
